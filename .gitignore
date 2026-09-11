@@ -1,0 +1,13 @@
+node_modules/
+.build/
+dist/
+vendor/
+.env
+.env.*
+!.env.example
+config.local.php
+*.log
+.DS_Store
+
+test-results/
+playwright-report/

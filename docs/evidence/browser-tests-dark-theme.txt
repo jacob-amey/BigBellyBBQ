@@ -1,0 +1,16 @@
+npm notice run big-belly-bbq@2.0.0 test:browser
+npm notice run playwright test
+
+Running 6 tests using 1 worker
+
+(node:82899) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/journeys.spec.ts:23:3 › public pages and media at 390px (2.5s)
+  ✓  2 tests/e2e/journeys.spec.ts:23:3 › public pages and media at 1440px (2.8s)
+  ✓  3 tests/e2e/journeys.spec.ts:41:1 › keyboard navigation, category refresh, gallery slides and form validation (2.6s)
+  -  4 tests/e2e/journeys.spec.ts:75:1 › staff login, public inquiry, search, update, persistence and logout
+  ✓  5 tests/e2e/journeys.spec.ts:138:1 › no-JavaScript public navigation and content stay usable (327ms)
+  ✓  6 tests/e2e/journeys.spec.ts:153:1 › inquiry network failure keeps the draft and restores the submit button (498ms)
+
+  1 skipped
+  5 passed (10.1s)

@@ -1,0 +1,25 @@
+HISTORICAL RUN — before the current light-only redesign. See refresh-browser-tests.txt for current results.
+
+npm notice run big-belly-bbq@2.0.0 test:browser
+npm notice run playwright test
+
+Running 7 tests using 1 worker
+
+(node:86620) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/journeys.spec.ts:23:3 › public pages and media at 390px (2.0s)
+  ✓  2 tests/e2e/journeys.spec.ts:23:3 › public pages and media at 1440px (2.6s)
+  ✓  3 tests/e2e/journeys.spec.ts:41:1 › keyboard navigation, category refresh, gallery slides and form validation (2.5s)
+  -  4 tests/e2e/journeys.spec.ts:75:1 › staff login, public inquiry, search, update, persistence and logout
+  ✓  5 tests/e2e/journeys.spec.ts:138:1 › no-JavaScript public navigation and content stay usable (167ms)
+  ✓  6 tests/e2e/journeys.spec.ts:153:1 › inquiry network failure keeps the draft and restores the submit button (329ms)
+  ✓  7 tests/e2e/journeys.spec.ts:182:1 › theme switch updates the palette and persists across a refresh (593ms)
+
+  1 skipped
+  6 passed (8.9s)
+
+Follow-up light-only pass: the theme test now asserts the warm light palette and
+absence of `#theme-toggle`. A fresh in-app browser review at 127.0.0.1:8081
+confirmed the updated header and readable light presentation. The CLI browser
+runner could not launch in this environment because no Chromium executable is
+installed; the existing passing run above remains the prior baseline evidence.

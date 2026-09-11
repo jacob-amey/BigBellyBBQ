@@ -1,0 +1,69 @@
+npm notice run big-belly-bbq@2.0.0 check
+npm notice run npm run typecheck && npm run lint && npm test
+npm notice run big-belly-bbq@2.0.0 typecheck
+npm notice run tsc -p tsconfig.build.json --noEmit && tsc -p tsconfig.client.json --noEmit && tsc -p tsconfig.portal.json
+npm notice run big-belly-bbq@2.0.0 lint
+npm notice run eslint src && php -l server/form-handler.php && php -l server/booking.php && php -l server/database.php && php -l server/portal-api.php
+No syntax errors detected in server/form-handler.php
+No syntax errors detected in server/booking.php
+No syntax errors detected in server/database.php
+No syntax errors detected in server/portal-api.php
+npm notice run big-belly-bbq@2.0.0 test
+npm notice run npm run build && node --test tests/*.test.mjs && php tests/booking-test.php
+npm notice run big-belly-bbq@2.0.0 build
+npm notice run tsc -p tsconfig.build.json && node .build/build.js && npx @tailwindcss/cli -i src/styles/site.css -o dist/css/site.css --minify && npx @tailwindcss/cli -i src/styles/tailwind.css -o dist/css/tailwind.css --minify && tsc -p tsconfig.client.json && vite build
+Built 9 pages with 54 referenced media assets. PHP service and runtime dependencies included.
+npm notice run big-belly-bbq@2.0.0 npx
+npm notice run 'tailwindcss' -i src/styles/site.css -o dist/css/site.css --minify
+≈ tailwindcss v4.3.3
+
+Done in 47ms
+npm notice run big-belly-bbq@2.0.0 npx
+npm notice run 'tailwindcss' -i src/styles/tailwind.css -o dist/css/tailwind.css --minify
+≈ tailwindcss v4.3.3
+
+Done in 48ms
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 17 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/portal.css    7.86 kB │ gzip:  2.16 kB
+dist/portal.js   317.58 kB │ gzip: 81.52 kB
+
+✓ built in 175ms
+✔ all routes have one h1, metadata, main landmark, active navigation and working local references (14.641625ms)
+✔ all original menu categories and records appear in generated HTML (0.788958ms)
+✔ all catering and award records survive the rebuild (0.779833ms)
+✔ gallery links explicitly reference 15 existing full-size photos (0.88375ms)
+✔ HTML escaping does not allow content to become markup (0.087667ms)
+✔ production contains no development dependencies, config examples or private files (1.578916ms)
+✔ critical source media are copied without changes (164.242541ms)
+✔ HTTP handler validates, sends to captured mail, rate-limits, and redirects (419.752875ms)
+✔ mail failure is honest; normal POST escapes and retains entered values (76.178125ms)
+✔ configured SMTP failure returns 503 rather than a fake success (65.808333ms)
+✔ MariaDB portal: authentication, CSRF, persistence, search, transactions, conflicts, logout, revocation and throttling (1854.869458ms)
+✔ a complete inquiry validates (2.19975ms)
+✔ Eastern date is consistent across UTC date boundaries (12.343417ms)
+✔ reject name: A (0.1885ms)
+✔ reject name: AAAAAAAAAAAAAAAAAAAAAAAA (0.061333ms)
+✔ reject email: x
+@example.com (0.066667ms)
+✔ reject phone: 123 (0.048167ms)
+✔ reject phone: 1111111111111111 (0.057416ms)
+✔ reject event_type: Forged (0.0595ms)
+✔ reject event_date: 2029-12-31 (0.071167ms)
+✔ reject event_date: 2030-02-30 (0.09625ms)
+✔ reject event_date: bad (0.056916ms)
+✔ reject message: short (0.048625ms)
+✔ reject message: xxxxxxxxxxxxxxxxxxxxxxxx (0.045042ms)
+✔ reject message: www.a www.b www.c www.d  (0.031667ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1911.799708
+PHP: 49 validation and rate-limit assertions passed.

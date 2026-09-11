@@ -1,0 +1,8 @@
+node_modules/
+.build/
+dist/
+vendor/
+public/
+docs/evidence/
+package-lock.json
+composer.lock

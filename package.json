@@ -1,0 +1,45 @@
+{
+  "name": "big-belly-bbq",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Accessible, statically generated catering website with a PHP inquiry service",
+  "engines": {
+    "node": ">=24 <25",
+    "npm": ">=11 <13"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node .build/build.js && npx @tailwindcss/cli -i src/styles/site.css -o dist/css/site.css --minify && npx @tailwindcss/cli -i src/styles/tailwind.css -o dist/css/tailwind.css --minify && tsc -p tsconfig.client.json && vite build",
+    "dev": "npm run build && npm run preview",
+    "preview": "php -d sendmail_path=/usr/bin/false -S 127.0.0.1:8081 -t dist",
+    "typecheck": "tsc -p tsconfig.build.json --noEmit && tsc -p tsconfig.client.json --noEmit && tsc -p tsconfig.portal.json",
+    "lint": "eslint src && php -l server/form-handler.php && php -l server/booking.php && php -l server/database.php && php -l server/portal-api.php",
+    "test": "npm run build && node --test tests/*.test.mjs && php tests/booking-test.php",
+    "check": "npm run typecheck && npm run lint && npm test",
+    "package": "npm run check && python3 scripts/package.py",
+    "format": "prettier --write src tests scripts *.json *.js docs/*.md README.md",
+    "format:check": "prettier --check src tests scripts *.json *.js docs/*.md README.md",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@fontsource/dm-sans": "5.3.0",
+    "@fontsource/fraunces": "^5.3.0",
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/cli": "4.3.3",
+    "@types/node": "24.13.3",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "eslint": "10.10.0",
+    "lighthouse": "13.4.1",
+    "prettier": "3.9.6",
+    "tailwindcss": "4.3.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.70.0",
+    "vite": "8.2.2"
+  },
+  "dependencies": {
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  }
+}

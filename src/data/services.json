@@ -1,0 +1,65 @@
+{
+  "pitmaster_intro": "Planning a corporate party, fundraiser, or private event? Pit Master Pete has been winning dozens of BBQ awards per year since 1981, bringing competition-proven BBQ experience and dependable service for groups from 20 to 1,000 guests.",
+  "service_types": [
+    {
+      "title": "Corporate Party Catering",
+      "description": "On-site or drop-off BBQ for office parties, client appreciation events, and employee celebrations.",
+      "best_for": "Corporate parties, office lunches, and company milestones"
+    },
+    {
+      "title": "Full-Service Catering",
+      "description": "Buffet-style smokehouse catering for weddings, private parties, and large family gatherings across Western New York.",
+      "best_for": "Weddings, private parties, and milestone celebrations"
+    },
+    {
+      "title": "Fundraiser & Community Packages",
+      "description": "Flexible packages that keep quality high and planning simple for schools, teams, and local organizations.",
+      "best_for": "Fundraisers, school events, and community drives"
+    }
+  ],
+  "specialties": [
+    "Brisket",
+    "Ribs",
+    "Steaks",
+    "Prime Rib",
+    "Chicken",
+    "Whole Hawg Roast",
+    "Butts",
+    "Shoulder",
+    "Hams",
+    "Homemade Sides"
+  ],
+  "awards": [
+    {
+      "event": "Brockport Arts Festival",
+      "details": "KCBS Grand Champion; 1st Place Brisket; 2nd Place Sauce; 4th Place Pork; 5th Place Chicken"
+    },
+    {
+      "event": "Hamburg Burgerfest",
+      "details": "Best Entree (Pork & Cornbread)"
+    },
+    {
+      "event": "Smokin Eagles 2010",
+      "details": "Grand Champion; 1st in Brisket; 2nd in Ribs; 2nd in Chicken"
+    }
+  ],
+  "process": [
+    {
+      "step": 1,
+      "text": "Submit your event date, location, guest count, and service format."
+    },
+    {
+      "step": 2,
+      "text": "Big Belly BBQ confirms availability and sends a clear service quote."
+    },
+    {
+      "step": 3,
+      "text": "Finalize menu and timeline details with Pit Master Pete."
+    },
+    {
+      "step": 4,
+      "text": "Enjoy award-winning BBQ prepared fresh for your guests."
+    }
+  ],
+  "service_area": "Serving Western New York, including Lake View, Hamburg, Orchard Park, and nearby communities."
+}

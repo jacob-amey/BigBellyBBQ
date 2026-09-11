@@ -1,0 +1,85 @@
+{
+  "last_updated": "2026-03-31",
+  "categories": [
+    {
+      "id": "brisket",
+      "name": "Brisket",
+      "description": "Big Belly BBQ has perfected the rub that holds in the moisture for the BEST DAMN BRISKET. Cooked with oak or hickory for tender, delicious meat.",
+      "items": [
+        {
+          "name": "Average pre-cook weight: 12-15 lbs"
+        }
+      ]
+    },
+    {
+      "id": "hickory-roasted-beef",
+      "name": "Hickory Roast Beef",
+      "description": "Top round, hickory slow roasted and ready for the best tasting beef of your life.",
+      "items": [
+        {
+          "name": "Average weight: 16 to 22 lbs"
+        },
+        {
+          "name": "Approx. 1 qt au jus from roast"
+        }
+      ]
+    },
+    {
+      "id": "ribs",
+      "name": "Ribs",
+      "description": "Hickory smoked, dry rubbed, and lightly sauced. Slow roasted to perfection. Our ribs are special ordered and meaty.",
+      "items": []
+    },
+    {
+      "id": "pulled-pork",
+      "name": "Pulled Pork",
+      "description": "#10 Boston butt, injected with apple cider and herbs, dry rubbed with our award-winning spices, and slow smoked for 12 hours using northern white hickory and wild cherry.",
+      "items": []
+    },
+    {
+      "id": "chicken",
+      "name": "Chicken",
+      "description": "Our chicken is never frozen. Individually spiced with our special combination of spices and herbs, grilled on wood.",
+      "items": []
+    },
+    {
+      "id": "smoked-turkey",
+      "name": "Smoked Turkey Breast",
+      "description": "Rosemary and herb crusted boneless turkey breast. Juicy, tender, and insanely flavorful. Slow smoked on apple or alder wood.",
+      "items": []
+    },
+    {
+      "id": "whole-hawg-roast",
+      "name": "Whole Hawg Roast",
+      "description": "Our whole hog roast is slow roasted over a blend of cherry, hickory, and red oak. Served with fresh rolls and our signature sauces. Add any additional sides.",
+      "items": []
+    },
+    {
+      "id": "sides",
+      "name": "Sides",
+      "items": [
+        {
+          "name": "Mac & 3 Cheese"
+        },
+        {
+          "name": "Salt Potatoes"
+        },
+        {
+          "name": "Maple & Brown Sugar Smoked Beans"
+        },
+        {
+          "name": "Coleslaw"
+        },
+        {
+          "name": "Cornbread",
+          "bullets": ["Original", "Maple & Brown Sugar", "Peach & Jalapeno"]
+        }
+      ]
+    }
+  ],
+  "bottom_footer": [
+    "Please call or email for pricing.",
+    "Phone: 716-628-8234",
+    "Email: bigbellybarbeque@yahoo.com"
+  ]
+}

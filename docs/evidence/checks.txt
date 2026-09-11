@@ -1,0 +1,59 @@
+npm notice run big-belly-bbq@2.0.0 check
+npm notice run npm run typecheck && npm run lint && npm test
+npm notice run big-belly-bbq@2.0.0 typecheck
+npm notice run tsc -p tsconfig.build.json --noEmit && tsc -p tsconfig.client.json --noEmit && tsc -p tsconfig.portal.json
+npm notice run big-belly-bbq@2.0.0 lint
+npm notice run eslint src && php -l server/form-handler.php && php -l server/booking.php && php -l server/database.php && php -l server/portal-api.php
+No syntax errors detected in server/form-handler.php
+No syntax errors detected in server/booking.php
+No syntax errors detected in server/database.php
+No syntax errors detected in server/portal-api.php
+npm notice run big-belly-bbq@2.0.0 test
+npm notice run npm run build && node --test tests/*.test.mjs && php tests/booking-test.php
+npm notice run big-belly-bbq@2.0.0 build
+npm notice run tsc -p tsconfig.build.json && node .build/build.js && tsc -p tsconfig.client.json && vite build
+Built 9 pages with 54 referenced media assets. PHP service and runtime dependencies included.
+vite v8.2.2 building client environment for production...
+transforming...
+✓ 17 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/portal.css    7.17 kB │ gzip:  1.97 kB
+dist/portal.js   317.58 kB │ gzip: 81.54 kB
+
+✓ built in 164ms
+✔ all routes have one h1, metadata, main landmark, active navigation and working local references (20.7625ms)
+✔ all original menu categories and records appear in generated HTML (2.443875ms)
+✔ all catering and award records survive the rebuild (1.329708ms)
+✔ gallery links explicitly reference 15 existing full-size photos (1.812542ms)
+✔ HTML escaping does not allow content to become markup (0.122541ms)
+✔ production contains no development dependencies, config examples or private files (1.970667ms)
+✔ critical source media are copied without changes (178.46975ms)
+✔ HTTP handler validates, sends to captured mail, rate-limits, and redirects (464.6975ms)
+✔ mail failure is honest; normal POST escapes and retains entered values (136.356959ms)
+✔ configured SMTP failure returns 503 rather than a fake success (115.177ms)
+✔ MariaDB portal: authentication, CSRF, persistence, search, transactions, conflicts, logout, revocation and throttling (1888.763375ms)
+✔ a complete inquiry validates (2.091ms)
+✔ Eastern date is consistent across UTC date boundaries (13.70725ms)
+✔ reject name: A (0.724625ms)
+✔ reject name: AAAAAAAAAAAAAAAAAAAAAAAA (0.245375ms)
+✔ reject email: x
+@example.com (0.255334ms)
+✔ reject phone: 123 (0.085ms)
+✔ reject phone: 1111111111111111 (0.059542ms)
+✔ reject event_type: Forged (0.085292ms)
+✔ reject event_date: 2029-12-31 (0.086334ms)
+✔ reject event_date: 2030-02-30 (0.098583ms)
+✔ reject event_date: bad (0.062542ms)
+✔ reject message: short (0.0535ms)
+✔ reject message: xxxxxxxxxxxxxxxxxxxxxxxx (0.053791ms)
+✔ reject message: www.a www.b www.c www.d  (0.036208ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1942.071125
+PHP: 49 validation and rate-limit assertions passed.

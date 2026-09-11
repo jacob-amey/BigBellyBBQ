@@ -1,0 +1,22 @@
+npm notice run big-belly-bbq@2.0.0 test:browser
+npm notice run playwright test
+
+Running 12 tests using 1 worker
+
+(node:8016) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/accessibility.spec.ts:5:3 › public routes and staff sign-in pass automated accessibility checks at 390px (2.7s)
+  ✓   2 tests/e2e/accessibility.spec.ts:5:3 › public routes and staff sign-in pass automated accessibility checks at 1440px (2.8s)
+  ✓   3 tests/e2e/accessibility.spec.ts:38:1 › layouts fit small phones, tablets, laptops and large desktops (3.1s)
+  ✓   4 tests/e2e/accessibility.spec.ts:62:1 › archive videos play and the original menu downloads (1.7s)
+  ✓   5 tests/e2e/accessibility.spec.ts:84:1 › reduced-motion visitors get immediate, visible controls (882ms)
+  ✓   6 tests/e2e/journeys.spec.ts:40:3 › public pages and media at 390px (11.7s)
+  ✓   7 tests/e2e/journeys.spec.ts:40:3 › public pages and media at 1440px (11.1s)
+  ✓   8 tests/e2e/journeys.spec.ts:67:1 › keyboard navigation, category refresh, gallery slides and form validation (4.7s)
+
+  ✓   9 tests/e2e/journeys.spec.ts:101:1 › staff login, public inquiry, search, update, persistence and logout (11.9s)
+  ✓  10 tests/e2e/journeys.spec.ts:164:1 › no-JavaScript public navigation and content stay usable (487ms)
+  ✓  11 tests/e2e/journeys.spec.ts:179:1 › inquiry network failure keeps the draft and restores the submit button (1.2s)
+  ✓  12 tests/e2e/journeys.spec.ts:208:1 › light presentation stays readable without a theme toggle (414ms)
+
+  12 passed (53.7s)
