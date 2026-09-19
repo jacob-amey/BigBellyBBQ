@@ -1,5 +1,7 @@
 # Big Belly BBQ
 
+Live Link: https://bigbellybarbeque.com
+
 A food-first catering website for a real Western New York barbecue business. Visitors can explore eight menu categories, compare catering services, browse 15 event photos and two original videos, and send an event inquiry to Pit Master Pete’s team.
 
 The application preserves the business, content, page URLs, original menu download, and real server-side email workflow. It adds a coherent visual identity, a small typed build system, accessible progressive enhancements, a hardened PHP inquiry service, React staff portal with MySQL persistence, tests, and an upload-ready Hostinger release.
