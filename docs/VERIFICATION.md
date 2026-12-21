@@ -1,5 +1,11 @@
 # Verification record
 
+## Portal integration and recovery · 21 December 2026 UTC
+
+[GitHub Actions run 50726785633](https://github.com/jacob-amey/BigBellyBBQ/actions/runs/50726785633) verified [712e36d](https://github.com/jacob-amey/BigBellyBBQ/commit/712e36d621c3a96fb3e5c9df66a46e3c266d035d) on Ubuntu 26.04 with Node 24.24.0, PHP 8.2.37, MariaDB 11.8 and Playwright 1.63.0. Type checks, lint, build and formatting passed. The run passed 29 Node tests with zero skips, 49 PHP assertions and 16 Chromium checks.
+
+[The initial browser run](https://github.com/jacob-amey/BigBellyBBQ/actions/runs/50725562277) received a portal service error during invalid sign-in. Passing the absolute fixture path to the PHP server restored the database journey. The additional browser check simulates a history refresh failure after a successful save. It verifies a read-only retry, a preserved draft, conflict handling and session expiry. CI uses an isolated database and disabled mail delivery. It does not exercise production hosting, inbox delivery or customer records.
+
 ## Cream refresh — 10 September 2026
 
 The current release uses cream/near-white surfaces, an opaque sticky header, stone secondary panels, and brown/brick text and controls. Desktop home, catering and staff sign-in screenshots and mobile menu/contact screenshots were visually reviewed for hierarchy, contrast and consistency. The existing route screenshots were refreshed by the browser suite.
