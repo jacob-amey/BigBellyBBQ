@@ -6,6 +6,9 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import net from 'node:net';
 const config = process.env.BBQ_TEST_CONFIG;
+if (process.env.CI === 'true' && !config) {
+  throw new Error('CI requires BBQ_TEST_CONFIG');
+}
 test(
   'MariaDB portal: authentication, CSRF, persistence, search, transactions, conflicts, logout, revocation and throttling',
   { skip: !config },

@@ -4,7 +4,7 @@
 
 The public site generates HTML from TypeScript so visitors can browse the menu without JavaScript. A separate React portal lets staff search and update catering inquiries through a PHP API backed by MySQL or MariaDB.
 
-**What happens when two people edit one inquiry?** The [database update](server/database.php#L41) checks the version the editor opened. A stale save returns HTTP 409. A successful update and its activity entry commit together. The [integration test](tests/portal.test.mjs#L121) checks that a rejected edit leaves the saved notes intact.
+**What happens when two people edit one inquiry?** The [database update](server/database.php#L41) checks the version the editor opened. A stale save returns HTTP 409. A successful update and its activity entry commit together. The [integration test](tests/portal.test.mjs#L141) checks that a rejected edit leaves the saved notes intact.
 
 The screenshots use local test data. The live portal is for staff. [Run the isolated demo](docs/PORTAL.md) or review the [verification record](docs/VERIFICATION.md).
 
