@@ -29,6 +29,9 @@ export function Detail({
   const [busy, setBusy] = useState(false);
   const [load, setLoad] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [activityFailed, setActivityFailed] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
+  const activityRequest = useRef<AbortController | null>(null);
   const title = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
     const controller = new AbortController();
@@ -54,14 +57,39 @@ export function Detail({
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);
       });
-    return () => controller.abort();
+    return () => {
+      controller.abort();
+      activityRequest.current?.abort();
+    };
   }, [id, load, onExpired]);
   useEffect(() => {
     if (!loading && item) title.current?.focus();
   }, [loading]);
+  async function refreshActivity() {
+    const controller = new AbortController();
+    activityRequest.current = controller;
+    setRefreshing(true);
+    try {
+      const updated = await request<{ activity: Activity[] }>(
+        `inquiry&id=${id}`,
+        undefined,
+        controller.signal,
+      );
+      if (controller.signal.aborted) return;
+      setActivity(updated.activity);
+      setActivityFailed(false);
+    } catch (e) {
+      if (controller.signal.aborted) return;
+      if (e instanceof ApiError && e.status === 401) onExpired();
+      else setActivityFailed(true);
+    } finally {
+      if (!controller.signal.aborted) setRefreshing(false);
+    }
+  }
   async function save(event: FormEvent) {
     event.preventDefault();
-    if (!item) return;
+    if (!item || busy || refreshing) return;
+    setActivityFailed(false);
     setBusy(true);
     setError('');
     setMessage('');
@@ -75,8 +103,7 @@ export function Detail({
       setItem({ ...item, status, notes, version: result.version });
       setMessage('Changes saved.');
       onUpdated();
-      const updated = await request<{ item: Inquiry; activity: Activity[] }>(`inquiry&id=${id}`);
-      setActivity(updated.activity);
+      await refreshActivity();
     } catch (e) {
       setError((e as Error).message);
       if (e instanceof ApiError && e.status === 401) onExpired();
@@ -197,12 +224,17 @@ export function Detail({
                 <p className="small">
                   {notes.length.toLocaleString()} / 4,000 characters. Visible to staff only.
                 </p>
-                <button className="button" disabled={busy || !dirty}>
+                <button className="button" disabled={busy || refreshing || !dirty}>
                   {busy ? 'Saving…' : 'Save changes'}
                 </button>
                 <p className="save-message" role="status">
-                  {message}
+                  {activityFailed ? 'Changes saved. Activity could not refresh.' : message}
                 </p>
+                {activityFailed && (
+                  <button type="button" disabled={refreshing} onClick={refreshActivity}>
+                    Retry activity
+                  </button>
+                )}
               </form>
             </div>
           </>

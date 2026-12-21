@@ -34,12 +34,12 @@ jobs:
       - name: Prepare isolated database
         run: php scripts/migrate.php
         env:
-          BBQ_CONFIG_FILE: scripts/local-config.example.php
+          BBQ_CONFIG_FILE: ${{ github.workspace }}/scripts/local-config.example.php
       - run: npm run check
         env:
-          BBQ_TEST_CONFIG: scripts/local-config.example.php
+          BBQ_TEST_CONFIG: ${{ github.workspace }}/scripts/local-config.example.php
       - run: npm run format:check
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser
         env:
-          BBQ_TEST_CONFIG: scripts/local-config.example.php
+          BBQ_TEST_CONFIG: ${{ github.workspace }}/scripts/local-config.example.php

@@ -1,10 +1,12 @@
 # Big Belly BBQ
 
-Live Link: https://bigbellybarbeque.com
+[Visit the catering site](https://bigbellybarbeque.com/) · [Staff inbox](docs/evidence/portal-inbox-desktop.png) · [Inquiry detail](docs/evidence/portal-detail-desktop.png)
 
-A food-first catering website for a real Western New York barbecue business. Visitors can explore eight menu categories, compare catering services, browse 15 event photos and two original videos, and send an event inquiry to Pit Master Pete’s team.
+The public site generates HTML from TypeScript so visitors can browse the menu without JavaScript. A separate React portal lets staff search and update catering inquiries through a PHP API backed by MySQL or MariaDB.
 
-The application preserves the business, content, page URLs, original menu download, and real server-side email workflow. It adds a coherent visual identity, a small typed build system, accessible progressive enhancements, a hardened PHP inquiry service, React staff portal with MySQL persistence, tests, and an upload-ready Hostinger release.
+**What happens when two people edit one inquiry?** The [database update](server/database.php#L41) checks the version the editor opened. A stale save returns HTTP 409. A successful update and its activity entry commit together. The [integration test](tests/portal.test.mjs#L141) checks that a rejected edit leaves the saved notes intact.
+
+The screenshots use local test data. The live portal is for staff. [Run the isolated demo](docs/PORTAL.md) or review the [verification record](docs/VERIFICATION.md).
 
 ![Big Belly BBQ homepage](docs/evidence/home-desktop.png)
 
@@ -26,19 +28,19 @@ For page/style changes, run `npm run build` in a second terminal and refresh. Th
 
 ## Commands
 
-| Command                        | Purpose                                                                  |
-| ------------------------------ | ------------------------------------------------------------------------ |
-| `npm run dev`                  | Build and start the safe PHP preview                                     |
-| `npm run build`                | Generate nine HTML pages, client JS, media, and PHP release into `dist/` |
-| `npm run preview`              | Serve the existing production build locally with mail disabled           |
-| `npm run typecheck`            | Strict TypeScript checks for build and browser code                      |
-| `npm run lint`                 | ESLint plus first-party PHP syntax checks                                |
-| `npm test`                     | Build; run content, browser-logic, HTTP integration and PHP tests        |
-| `npm run check`                | Typecheck, lint, build and all tests                                     |
-| `npm run test:browser`         | Playwright public and staff journeys (install Chromium first)            |
-| `npm run format`               | Format maintained source and documentation                               |
-| `npm run package`              | Check and create separate deployment and source ZIPs                     |
-| `composer audit` / `npm audit` | Check dependency advisories                                              |
+| Command                        | Purpose                                                                                                               |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                  | Build and start the safe PHP preview                                                                                  |
+| `npm run build`                | Generate nine HTML pages, client JS, media, and PHP release into `dist/`                                              |
+| `npm run preview`              | Serve the existing production build locally with mail disabled                                                        |
+| `npm run typecheck`            | Strict TypeScript checks for build and browser code                                                                   |
+| `npm run lint`                 | ESLint plus first-party PHP syntax checks                                                                             |
+| `npm test`                     | Build; run content, browser-logic, HTTP integration and PHP tests                                                     |
+| `npm run check`                | Typecheck, lint, build and Node/PHP checks. Portal integration needs `BBQ_TEST_CONFIG`. Run browser tests separately. |
+| `npm run test:browser`         | Playwright public and staff journeys (install Chromium first)                                                         |
+| `npm run format`               | Format maintained source and documentation                                                                            |
+| `npm run package`              | Check and create separate deployment and source ZIPs                                                                  |
+| `composer audit` / `npm audit` | Check dependency advisories                                                                                           |
 
 ## How it is organized
 
