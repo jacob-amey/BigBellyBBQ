@@ -237,3 +237,75 @@ test('light presentation stays readable without a theme toggle', async ({ page }
   await expect(page.locator('#theme-toggle')).toHaveCount(0);
   await expect(page.locator('h1')).toBeVisible();
 });
+
+test('activity retry is read-only and preserves the saved version and later drafts', async ({
+  page,
+}) => {
+  const item = {
+    id: 42,
+    name: 'Test inquiry',
+    email: 'fixture@example.com',
+    phone: '5550100',
+    event_date: '2027-06-01',
+    event_type: 'Test',
+    message: 'Fixture only',
+    status: 'new',
+    notes: '',
+    version: 7,
+    email_status: 'sent',
+    created_at: '2026-12-01',
+  };
+  const versions: number[] = [];
+  let readsAfterSave = 0;
+  await page.route('**/portal-api.php?*', async (route) => {
+    const req = route.request();
+    const action = new URL(req.url()).searchParams.get('action');
+    if (action === 'session')
+      return route.fulfill({ json: { user: { name: 'Staff', email: 'staff@example.com' } } });
+    if (action === 'inquiries') return route.fulfill({ json: { items: [item], total: 1 } });
+    if (action === 'update' && req.method() === 'POST') {
+      versions.push(req.postDataJSON().version);
+      if (versions.length === 1) return route.fulfill({ json: { version: 8 } });
+      if (versions.length === 2)
+        return route.fulfill({ status: 409, json: { message: 'Stale version' } });
+      return route.fulfill({ status: 401, json: { message: 'Expired' } });
+    }
+    if (action === 'inquiry' && req.method() === 'GET') {
+      if (!versions.length) return route.fulfill({ json: { item, activity: [] } });
+      if (++readsAfterSave === 1)
+        return route.fulfill({ status: 503, json: { message: 'Unavailable' } });
+      return route.fulfill({
+        json: {
+          item: { ...item, version: 9, notes: 'Different edit' },
+          activity: [{ name: 'Staff', status: 'new', created_at: item.created_at }],
+        },
+      });
+    }
+    return route.abort();
+  });
+  await page.goto('/portal.html');
+  await page.locator('.inquiry-list button').click();
+  const notes = page.getByLabel('Private staff notes');
+  const save = page.getByRole('button', { name: 'Save changes' });
+  const message = page.locator('.save-message');
+  await notes.fill('Saved note');
+  await save.click();
+  await expect(message).toHaveText('Changes saved. Activity could not refresh.');
+  await expect(notes).toHaveValue('Saved note');
+  await expect(save).toBeDisabled();
+  await notes.fill('New draft');
+  await page.getByRole('button', { name: 'Retry activity' }).click();
+  await expect(page.locator('.activity li')).toContainText('Staff');
+  await expect(message).toHaveText('Changes saved.');
+  await expect(notes).toHaveValue('New draft');
+  expect(versions).toEqual([7]);
+  expect(readsAfterSave).toBe(2);
+  await save.click();
+  await expect(page.getByRole('alert')).toContainText('Stale version');
+  await expect(notes).toHaveValue('New draft');
+  await expect(message).toBeEmpty();
+  expect(versions).toEqual([7, 8]);
+  await save.click();
+  await expect(page.getByRole('alert')).toContainText('Your session ended.');
+  await expect(page.locator('.portal-signin')).toBeVisible();
+});
